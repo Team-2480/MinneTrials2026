@@ -90,12 +90,12 @@ public:
       {
         wpi::print("motor spin down\n");
         motorDown = true;
-        m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
       }
     }
     if (motorDown == true)
     {
       motorTicks++;
+      m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
       if (motorTicks == 250)
       {
         wpi::print("motor stop\n");
@@ -105,9 +105,14 @@ public:
       }
     }
 
-    //left trigger stuff
-    
-    if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001){
+    // left trigger stuff
+    if (m_driverController.GetLeftTriggerAxis() == 0)
+    {
+      wpi::print("left trigger not pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+    }
+    if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001)
+    {
       wpi::print("left trigger less than half pressed\n");
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
     }
@@ -122,9 +127,14 @@ public:
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.25);
     }
 
-    //right trigger stuff
-    
-    if (m_driverController.GetRightTriggerAxis() <= 0.4999 && m_driverController.GetRightTriggerAxis() >= 0.0001){
+    // right trigger stuff
+    if (m_driverController.GetRightTriggerAxis() == 0)
+    {
+      wpi::print("right trigger not pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+    }
+    if (m_driverController.GetRightTriggerAxis() <= 0.4999 && m_driverController.GetRightTriggerAxis() >= 0.0001)
+    {
       wpi::print("right trigger less than half pressed\n");
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
     }
@@ -152,13 +162,13 @@ public:
     double rotation = m_driverJoystick.GetY();
     double forward = m_driverJoystick.GetZ();
 
-     if (m_driverJoystick.GetTrigger() == true)
+    if (m_driverJoystick.GetTrigger() == true)
     {
       forward /= 2;
       rotation /= 2;
     }
 
-    m_robotDrive.ArcadeDrive(forward/3, rotation/3);
+    m_robotDrive.ArcadeDrive(forward / 3, rotation / 3);
   }
 
 private:
