@@ -142,6 +142,15 @@ public:
     double forward = m_driverJoystick.GetZ();
 
     m_robotDrive.ArcadeDrive(forward, rotation);
+    if (rotation == 0) {
+      wpi::print ("y\n");
+      
+    }
+    m_robotDrive.ArcadeDrive(forward, rotation);
+    if (forward == 0) {
+      wpi::print ("z \n");
+      
+    }
   }
 
 private:
@@ -186,8 +195,27 @@ private:
     m_rightLeader.SetNeutralMode(NeutralModeValue::Brake);
     m_rightFollower.SetNeutralMode(NeutralModeValue::Brake);
   }
+  void AutonomousInit () override {
+    wpi::print ("auto start\n");
+  }
+  void AutonomousPeriodic () override
+  {
+    ticks++;
+    if (ticks <= 200){
+      m_robotDrive.ArcadeDrive(0.2, -1);
+    }
+    else if (ticks <= 500){
+      m_robotDrive.ArcadeDrive(-0.2, 0);
+    }
+    else if (ticks <= 800){
+      m_robotDrive.ArcadeDrive(0.2, -1);
+    }
+    
+}
+
 };
 
 #ifndef RUNNING_FRC_TESTS
 int main() { return frc::StartRobot<Robot>(); }
 #endif
+
