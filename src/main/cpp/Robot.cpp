@@ -74,7 +74,7 @@ public:
     {
       motorTicks++;
       // add code to make the motor actually go up
-      m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.25);
+      m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.25/4);
       if (motorTicks == 250)
       {
         wpi::print("motor stop\n");
@@ -95,7 +95,7 @@ public:
     if (motorDown == true)
     {
       motorTicks++;
-      m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
+      m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25/4);
       if (motorTicks == 250)
       {
         wpi::print("motor stop\n");
