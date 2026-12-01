@@ -53,15 +53,9 @@ public:
     if (m_driverController.GetXButtonPressed())
     {
       wpi::print("x is pressed\n");
+      wpi::print("out in code here up down\n")
     }
 
-    // out in
-
-    //
-    // code here
-    //
-
-    // up down
     if (m_driverController.GetYButtonPressed())
     {
       if (motorUp == false && motorDown == false)
@@ -75,7 +69,7 @@ public:
       motorTicks++;
       // add code to make the motor actually go up
       m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.25/4);
-      if (motorTicks == 250)
+      if (motorTicks == 10)
       {
         wpi::print("motor stop\n");
         motorUp = false;
@@ -96,7 +90,7 @@ public:
     {
       motorTicks++;
       m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25/4);
-      if (motorTicks == 250)
+      if (motorTicks == 10)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
@@ -148,16 +142,6 @@ public:
       wpi::print("right trigger fully pressed\n");
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
     }
-
-    //
-    // code here
-    //
-
-    // print "hello world\n" at 300 ticks
-
-    //
-    // code here
-    //
 
     double rotation = m_driverJoystick.GetY();
     double forward = m_driverJoystick.GetZ();
