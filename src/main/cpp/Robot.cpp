@@ -53,7 +53,7 @@ public:
     if (m_driverController.GetXButtonPressed())
     {
       wpi::print("x is pressed\n");
-      wpi::print("out in code here up down\n")
+      wpi::print("out in code here up down\n");
     }
 
     if (m_driverController.GetYButtonPressed())
