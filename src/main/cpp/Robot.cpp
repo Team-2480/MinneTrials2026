@@ -26,6 +26,8 @@ class Robot : public frc::TimedRobot
   ctre::phoenix6::hardware::TalonFX m_rightLeader{3};
   ctre::phoenix6::hardware::TalonFX m_rightFollower{4};
   ctre::phoenix::motorcontrol::can::WPI_TalonSRX m_elevator{5};
+  ctre::phoenix::motorcontrol::can::WPI_TalonSRX m_intake{6};
+  
 
   frc::DifferentialDrive m_robotDrive{
       [&](double output)
@@ -52,6 +54,7 @@ public:
     if (m_driverController.GetXButtonPressed())
     {
       wpi::print("x is pressed\n");
+      
     }
 
     // out in
@@ -67,6 +70,7 @@ public:
       {
         wpi::print("motor spin up\n");
         motorUp = true;
+        m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.2);
       }
     }
     if (motorUp == true)
@@ -78,6 +82,7 @@ public:
         wpi::print("motor stop\n");
         motorUp = false;
         motorTicks = 0;
+        m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
         // add code to make motor stop
       }
     }
@@ -87,6 +92,7 @@ public:
       {
         wpi::print("motor spin down\n");
         motorDown = true;
+        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.2);
       }
     }
     if (motorDown == true)
@@ -97,10 +103,12 @@ public:
         wpi::print("motor stop\n");
         motorTicks = 0;
         motorDown = false;
+        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
       }
     }
 
     //left trigger stuff
+    m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis()/4);
     
     if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001){
       wpi::print("left trigger less than half pressed\n");
@@ -114,7 +122,9 @@ public:
       wpi::print("left trigger fully pressed\n");
     }
 
+
     //right trigger stuff
+    m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis()/4);
     
     if (m_driverController.GetRightTriggerAxis() <= 0.4999 && m_driverController.GetRightTriggerAxis() >= 0.0001){
       wpi::print("right trigger less than half pressed\n");
@@ -201,14 +211,14 @@ private:
   void AutonomousPeriodic () override
   {
     ticks++;
-    if (ticks <= 200){
-      m_robotDrive.ArcadeDrive(0.2, -1);
+    if (ticks <= 100){
+      m_robotDrive.ArcadeDrive(0, 0.2);
     }
-    else if (ticks <= 500){
-      m_robotDrive.ArcadeDrive(-0.2, 0);
+    else if (ticks <= 200){
+      m_robotDrive.ArcadeDrive(-0.5, 0);
     }
-    else if (ticks <= 800){
-      m_robotDrive.ArcadeDrive(0.2, -1);
+    else if (ticks <= 300){
+      m_robotDrive.ArcadeDrive(0, 0.2);
     }
     
 }
@@ -218,4 +228,3 @@ private:
 #ifndef RUNNING_FRC_TESTS
 int main() { return frc::StartRobot<Robot>(); }
 #endif
-
