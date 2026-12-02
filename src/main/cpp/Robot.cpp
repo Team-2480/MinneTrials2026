@@ -25,7 +25,7 @@ class Robot : public frc::TimedRobot
   ctre::phoenix6::hardware::TalonFX m_leftFollower{2};
   ctre::phoenix6::hardware::TalonFX m_rightLeader{3};
   ctre::phoenix6::hardware::TalonFX m_rightFollower{4};
-  ctre::phoenix::motorcontrol::can::WPI_TalonSRX m_elevator{5};
+  ctre::phoenix6::hardware::TalonFX m_elevator{5};
   ctre::phoenix::motorcontrol::can::WPI_TalonSRX m_intake{6};
 
   frc::DifferentialDrive m_robotDrive{
@@ -68,14 +68,14 @@ public:
     {
       motorTicks++;
       // add code to make the motor actually go up
-      m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.25/4);
+      m_elevator.Set(0.25 / 4);
       if (motorTicks == 10)
       {
         wpi::print("motor stop\n");
         motorUp = false;
         motorTicks = 0;
         // add code to make motor stop
-        m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+        m_elevator.Set(0);
       }
     }
     if (m_driverController.GetAButton())
@@ -89,13 +89,13 @@ public:
     if (motorDown == true)
     {
       motorTicks++;
-      m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25/4);
+      m_elevator.Set(-0.25 / 4);
       if (motorTicks == 10)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
         motorDown = false;
-        m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+        m_elevator.Set(0);
       }
     }
 
@@ -113,12 +113,12 @@ public:
     if (m_driverController.GetLeftTriggerAxis() >= 0.5 && m_driverController.GetLeftTriggerAxis() <= 0.999)
     {
       wpi::print("left trigger over half pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.25);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.7);
     }
     if (m_driverController.GetLeftTriggerAxis() == 1)
     {
       wpi::print("left trigger fully pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.25);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.7);
     }
 
     // right trigger stuff
@@ -135,12 +135,12 @@ public:
     if (m_driverController.GetRightTriggerAxis() >= 0.5 && m_driverController.GetRightTriggerAxis() <= 0.999)
     {
       wpi::print("right trigger over half pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.7);
     }
     if (m_driverController.GetRightTriggerAxis() == 1)
     {
       wpi::print("right trigger fully pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.7);
     }
 
     double rotation = m_driverJoystick.GetY();
@@ -181,6 +181,7 @@ private:
     m_leftFollower.GetConfigurator().Apply(cfg);
     m_rightLeader.GetConfigurator().Apply(cfg);
     m_rightFollower.GetConfigurator().Apply(cfg);
+    m_elevator.GetConfigurator().Apply(cfg);
 
     m_leftFollower.SetControl(Follower{m_leftLeader.GetDeviceID(), false});
     m_rightFollower.SetControl(
@@ -196,6 +197,7 @@ private:
     m_leftFollower.SetNeutralMode(NeutralModeValue::Brake);
     m_rightLeader.SetNeutralMode(NeutralModeValue::Brake);
     m_rightFollower.SetNeutralMode(NeutralModeValue::Brake);
+    m_elevator.SetNeutralMode(NeutralModeValue::Brake);
   }
 };
 
