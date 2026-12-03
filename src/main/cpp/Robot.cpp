@@ -72,7 +72,7 @@ public:
       motorTicks++;
       // add code to make the motor actually go up
       m_elevator.Set(0.25);
-      if (motorTicks == 10)
+      if (motorTicks == 50)
       {
         wpi::print("motor stop\n");
         motorUp = false;
@@ -94,7 +94,7 @@ public:
     {
       motorTicks++;
       m_elevator.Set(-0.25);
-      if (motorTicks == 10)
+      if (motorTicks == 50)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
