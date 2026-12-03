@@ -25,7 +25,7 @@ class Robot : public frc::TimedRobot
   ctre::phoenix6::hardware::TalonFX m_leftFollower{2};
   ctre::phoenix6::hardware::TalonFX m_rightLeader{3};
   ctre::phoenix6::hardware::TalonFX m_rightFollower{4};
-  ctre::phoenix::motorcontrol::can::WPI_TalonSRX m_elevator{5};
+  ctre::phoenix6::hardware::TalonFX m_elevator{5};
   ctre::phoenix::motorcontrol::can::WPI_TalonSRX m_intake{6};
   
 
@@ -40,6 +40,7 @@ class Robot : public frc::TimedRobot
   int motorTicks = 0;
   bool motorUp = false;
   bool motorDown = false;
+  int motorlevel = -1;
 
 public:
   // We need to invert one side of the drivetrain so that positive voltages
@@ -54,113 +55,106 @@ public:
     if (m_driverController.GetXButtonPressed())
     {
       wpi::print("x is pressed\n");
-      
+      wpi::print("out in code here up down\n");
     }
 
-    // out in
-
-    //
-    // code here
-    //
-
-    // up down
     if (m_driverController.GetYButtonPressed())
     {
-      if (motorUp == false && motorDown == false)
+      if (motorUp == false && motorDown == false && motorlevel < 1)
       {
         wpi::print("motor spin up\n");
         motorUp = true;
-        m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.2);
+        motorlevel++;
       }
     }
     if (motorUp == true)
     {
       motorTicks++;
       // add code to make the motor actually go up
-      if (motorTicks == 250)
+      m_elevator.Set(0.25);
+      if (motorTicks == 10)
       {
         wpi::print("motor stop\n");
         motorUp = false;
         motorTicks = 0;
-        m_elevator.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
         // add code to make motor stop
+        m_elevator.Set(0);
       }
     }
     if (m_driverController.GetAButton())
     {
-      if (motorUp == false && motorDown == false)
+      if (motorUp == false && motorDown == false && motorlevel > 1)
       {
         wpi::print("motor spin down\n");
         motorDown = true;
-        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.2);
+        motorlevel--;
       }
     }
     if (motorDown == true)
     {
       motorTicks++;
-      if (motorTicks == 250)
+      m_elevator.Set(-0.25);
+      if (motorTicks == 10)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
         motorDown = false;
-        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+        m_elevator.Set(0);
       }
     }
 
-    //left trigger stuff
-    m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis()/4);
-    
-    if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001){
+    // left trigger stuff
+    if (m_driverController.GetLeftTriggerAxis() == 0)
+    {
+      wpi::print("left trigger not pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+    }
+    if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001)
+    {
       wpi::print("left trigger less than half pressed\n");
     }
     if (m_driverController.GetLeftTriggerAxis() >= 0.5 && m_driverController.GetLeftTriggerAxis() <= 0.999)
     {
       wpi::print("left trigger over half pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
     }
     if (m_driverController.GetLeftTriggerAxis() == 1)
     {
       wpi::print("left trigger fully pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
     }
 
-
-    //right trigger stuff
-    m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis()/4);
-    
-    if (m_driverController.GetRightTriggerAxis() <= 0.4999 && m_driverController.GetRightTriggerAxis() >= 0.0001){
+    // right trigger stuff
+    if (m_driverController.GetRightTriggerAxis() == 0)
+    {
+      wpi::print("right trigger not pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+    }
+    if (m_driverController.GetRightTriggerAxis() <= 0.4999 && m_driverController.GetRightTriggerAxis() >= 0.0001)
+    {
       wpi::print("right trigger less than half pressed\n");
     }
     if (m_driverController.GetRightTriggerAxis() >= 0.5 && m_driverController.GetRightTriggerAxis() <= 0.999)
     {
       wpi::print("right trigger over half pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
     }
     if (m_driverController.GetRightTriggerAxis() == 1)
     {
       wpi::print("right trigger fully pressed\n");
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
     }
-
-    //
-    // code here
-    //
-
-    // print "hello world\n" at 300 ticks
-
-    //
-    // code here
-    //
 
     double rotation = m_driverJoystick.GetY();
     double forward = m_driverJoystick.GetZ();
 
-    m_robotDrive.ArcadeDrive(forward, rotation);
-    if (rotation == 0) {
-      wpi::print ("y\n");
-      
+    if (m_driverJoystick.GetTrigger() == true)
+    {
+      forward /= 2;
+      rotation /= 2;
     }
-    m_robotDrive.ArcadeDrive(forward, rotation);
-    if (forward == 0) {
-      wpi::print ("z \n");
-      
-    }
+
+    m_robotDrive.ArcadeDrive(forward / 3, rotation / 3);
   }
 
 private:
@@ -189,6 +183,7 @@ private:
     m_leftFollower.GetConfigurator().Apply(cfg);
     m_rightLeader.GetConfigurator().Apply(cfg);
     m_rightFollower.GetConfigurator().Apply(cfg);
+    m_elevator.GetConfigurator().Apply(cfg);
 
     m_leftFollower.SetControl(Follower{m_leftLeader.GetDeviceID(), false});
     m_rightFollower.SetControl(
@@ -204,6 +199,7 @@ private:
     m_leftFollower.SetNeutralMode(NeutralModeValue::Brake);
     m_rightLeader.SetNeutralMode(NeutralModeValue::Brake);
     m_rightFollower.SetNeutralMode(NeutralModeValue::Brake);
+    m_elevator.SetNeutralMode(NeutralModeValue::Brake);
   }
   void AutonomousInit () override {
     wpi::print ("auto start\n");
