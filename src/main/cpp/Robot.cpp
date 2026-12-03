@@ -59,7 +59,7 @@ public:
 
     if (m_driverController.GetYButtonPressed())
     {
-      if (motorUp == false && motorDown == false && motorlevel <= 1)
+      if (motorUp == false && motorDown == false && motorlevel < 1)
       {
         wpi::print("motor spin up\n");
         motorUp = true;
@@ -83,7 +83,7 @@ public:
     }
     if (m_driverController.GetAButton())
     {
-      if (motorUp == false && motorDown == false && motorlevel >= 1)
+      if (motorUp == false && motorDown == false && motorlevel > 1)
       {
         wpi::print("motor spin down\n");
         motorDown = true;
