@@ -156,8 +156,9 @@ public:
       rotation /= 2;
     }
 
-    m_robotDrive.ArcadeDrive(forward / 3, rotation / 3);
+    m_robotDrive.ArcadeDrive(forward / 1.5, rotation / 2);
   }
+
 
 private:
   /**
