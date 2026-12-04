@@ -64,7 +64,6 @@ public:
         wpi::print("motor spin up\n");
         motorUp = true;
         motorlevel++;
-
       }
     }
     if (motorUp == true)
@@ -72,7 +71,7 @@ public:
       motorTicks++;
       // add code to make the motor actually go up
       m_elevator.Set(0.25);
-      if (motorTicks == 50)
+      if (motorTicks == 90)
       {
         wpi::print("motor stop\n");
         motorUp = false;
@@ -83,7 +82,7 @@ public:
     }
     if (m_driverController.GetAButton())
     {
-      if (motorUp == false && motorDown == false && motorlevel > 1)
+      if (motorUp == false && motorDown == false && motorlevel > 0)
       {
         wpi::print("motor spin down\n");
         motorDown = true;
@@ -94,13 +93,18 @@ public:
     {
       motorTicks++;
       m_elevator.Set(-0.25);
-      if (motorTicks == 50)
+      if (motorTicks == 90)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
         motorDown = false;
         m_elevator.Set(0);
       }
+    }
+
+    if (motorUp == false && motorDown == false)
+    {
+      m_elevator.Set(0.0625);
     }
 
     // left trigger stuff
