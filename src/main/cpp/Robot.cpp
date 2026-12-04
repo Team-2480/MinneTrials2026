@@ -104,7 +104,7 @@ public:
 
     if (motorUp == false && motorDown == false)
     {
-      m_elevator.Set(0.00625);
+      m_elevator.Set(0.0125);
     }
 
     // left trigger stuff
