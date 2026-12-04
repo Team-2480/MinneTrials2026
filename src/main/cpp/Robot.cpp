@@ -110,10 +110,12 @@ public:
     // left trigger stuff
     if (m_driverController.GetLeftTriggerAxis() == 0)
     {
+      wpi::print("left trigger not pressed\n");
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
     }
     if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001)
     {
+      wpi::print("left trigger less than half pressed\n");
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
     }
     if (m_driverController.GetLeftTriggerAxis() >= 0.5 && m_driverController.GetLeftTriggerAxis() <= 0.999)
