@@ -95,7 +95,7 @@ public:
     {
       motorTicks++;
       m_elevator.Set(-0.25);
-      if (motorTicks == 80)
+      if (motorTicks == 75)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
