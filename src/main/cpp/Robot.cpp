@@ -27,7 +27,6 @@ class Robot : public frc::TimedRobot
   ctre::phoenix6::hardware::TalonFX m_rightFollower{4};
   ctre::phoenix6::hardware::TalonFX m_elevator{5};
   ctre::phoenix::motorcontrol::can::WPI_TalonSRX m_intake{6};
-  
 
   frc::DifferentialDrive m_robotDrive{
       [&](double output)
@@ -104,46 +103,17 @@ public:
     }
 
     // left trigger stuff
+    if (m_driverController.GetRightTriggerAxis() == 0)
+    {
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis() / 2);
+    }
     if (m_driverController.GetLeftTriggerAxis() == 0)
     {
-      wpi::print("left trigger not pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
-    }
-    if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001)
-    {
-      wpi::print("left trigger less than half pressed\n");
-    }
-    if (m_driverController.GetLeftTriggerAxis() >= 0.5 && m_driverController.GetLeftTriggerAxis() <= 0.999)
-    {
-      wpi::print("left trigger over half pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
-    }
-    if (m_driverController.GetLeftTriggerAxis() == 1)
-    {
-      wpi::print("left trigger fully pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis() / -2);
+      wpi::print("{}\n", m_driverController.GetRightTriggerAxis());
     }
 
     // right trigger stuff
-    if (m_driverController.GetRightTriggerAxis() == 0)
-    {
-      wpi::print("right trigger not pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
-    }
-    if (m_driverController.GetRightTriggerAxis() <= 0.4999 && m_driverController.GetRightTriggerAxis() >= 0.0001)
-    {
-      wpi::print("right trigger less than half pressed\n");
-    }
-    if (m_driverController.GetRightTriggerAxis() >= 0.5 && m_driverController.GetRightTriggerAxis() <= 0.999)
-    {
-      wpi::print("right trigger over half pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
-    }
-    if (m_driverController.GetRightTriggerAxis() == 1)
-    {
-      wpi::print("right trigger fully pressed\n");
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
-    }
 
     double rotation = m_driverJoystick.GetY();
     double forward = m_driverJoystick.GetZ();
@@ -201,24 +171,26 @@ private:
     m_rightFollower.SetNeutralMode(NeutralModeValue::Brake);
     m_elevator.SetNeutralMode(NeutralModeValue::Brake);
   }
-  void AutonomousInit () override {
-    wpi::print ("auto start\n");
+  void AutonomousInit() override
+  {
+    wpi::print("auto start\n");
   }
-  void AutonomousPeriodic () override
+  void AutonomousPeriodic() override
   {
     ticks++;
-    if (ticks <= 100){
+    if (ticks <= 100)
+    {
       m_robotDrive.ArcadeDrive(0, 0.2);
     }
-    else if (ticks <= 200){
+    else if (ticks <= 200)
+    {
       m_robotDrive.ArcadeDrive(-0.5, 0);
     }
-    else if (ticks <= 300){
+    else if (ticks <= 300)
+    {
       m_robotDrive.ArcadeDrive(0, 0.2);
     }
-    
-}
-
+  }
 };
 
 #ifndef RUNNING_FRC_TESTS
