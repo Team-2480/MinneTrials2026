@@ -41,7 +41,7 @@ class Robot : public frc::TimedRobot
   bool motorDown = false;
   int motorlevel = 0;
 
-  
+
 
 public:
   // We need to invert one side of the drivetrain so that positive voltages
@@ -95,7 +95,7 @@ public:
     {
       motorTicks++;
       m_elevator.Set(-0.25);
-      if (motorTicks == 85)
+      if (motorTicks == 80)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
