@@ -109,40 +109,14 @@ public:
       m_elevator.Set(0.0125);
     }
 
-    // left trigger stuff
-    if (m_driverController.GetLeftTriggerAxis() == 0)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
-    }
-    if (m_driverController.GetLeftTriggerAxis() <= 0.4999 && m_driverController.GetLeftTriggerAxis() >= 0.0001)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
-    }
-    if (m_driverController.GetLeftTriggerAxis() >= 0.5 && m_driverController.GetLeftTriggerAxis() <= 0.999)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
-    }
-    if (m_driverController.GetLeftTriggerAxis() == 1)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
-    }
-
-    // right trigger stuff
     if (m_driverController.GetRightTriggerAxis() == 0)
     {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis() / 2);
     }
-    if (m_driverController.GetRightTriggerAxis() <= 0.4999 && m_driverController.GetRightTriggerAxis() >= 0.0001)
+    if (m_driverController.GetLeftTriggerAxis() == 0)
     {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0);
-    }
-    if (m_driverController.GetRightTriggerAxis() >= 0.5 && m_driverController.GetRightTriggerAxis() <= 0.999)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
-    }
-    if (m_driverController.GetRightTriggerAxis() == 1)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis() / -2);
+      wpi::print("{}\n", m_driverController.GetRightTriggerAxis());
     }
 
     double rotation = m_driverJoystick.GetY();
@@ -201,6 +175,26 @@ private:
     m_rightLeader.SetNeutralMode(NeutralModeValue::Brake);
     m_rightFollower.SetNeutralMode(NeutralModeValue::Brake);
     m_elevator.SetNeutralMode(NeutralModeValue::Brake);
+  }
+  void AutonomousInit() override
+  {
+    wpi::print("auto start\n");
+  }
+  void AutonomousPeriodic() override
+  {
+    ticks++;
+    if (ticks <= 100)
+    {
+      m_robotDrive.ArcadeDrive(0, 0.2);
+    }
+    else if (ticks <= 200)
+    {
+      m_robotDrive.ArcadeDrive(-0.5, 0);
+    }
+    else if (ticks <= 300)
+    {
+      m_robotDrive.ArcadeDrive(0, 0.2);
+    }
   }
 };
 
