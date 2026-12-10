@@ -182,18 +182,9 @@ private:
     ticks++;
     if (ticks <= 50)
     {
-      m_robotDrive.TankDrive(0.5, 0.5, true);
-    }
-    else if (ticks <= 50)
-    {
-      m_robotDrive.TankDrive(0.5, 0.5, true);
-    }
-    else if (ticks <= 50)
-    {
-      m_robotDrive.TankDrive(0.5, 0.5, true);
+      m_robotDrive.TankDrive(0.5, -0.5, true);
     }
   }
-};
 
 #ifndef RUNNING_FRC_TESTS
 int main() { return frc::StartRobot<Robot>(); }
