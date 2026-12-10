@@ -41,8 +41,6 @@ class Robot : public frc::TimedRobot
   bool motorDown = false;
   int motorlevel = 0;
 
-
-
 public:
   // We need to invert one side of the drivetrain so that positive voltages
   // result in both sides moving forward. Depending on how your robot's
@@ -131,7 +129,6 @@ public:
     m_robotDrive.ArcadeDrive(forward / 1.5, rotation / 2);
   }
 
-
 private:
   /**
    * Configure all four motors
@@ -183,17 +180,17 @@ private:
   void AutonomousPeriodic() override
   {
     ticks++;
-    if (ticks <= 100)
+    if (ticks <= 50)
     {
-      m_robotDrive.ArcadeDrive(0, 0.2);
+      m_robotDrive.TankDrive(0.2, -0.2, true);
     }
-    else if (ticks <= 200)
+    else if (ticks <= 50)
     {
-      m_robotDrive.ArcadeDrive(-0.5, 0);
+      m_robotDrive.TankDrive(0.5, 0.5, true);
     }
-    else if (ticks <= 300)
+    else if (ticks <= 50)
     {
-      m_robotDrive.ArcadeDrive(0, 0.2);
+      m_robotDrive.TankDrive(0.2, -0.2, true);
     }
   }
 };
