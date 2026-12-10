@@ -182,7 +182,7 @@ private:
     ticks++;
     if (ticks <= 50)
     {
-      m_robotDrive.TankDrive(0.2, -0.2, true);
+      m_robotDrive.TankDrive(0.5, 0.5, true);
     }
     else if (ticks <= 50)
     {
@@ -190,7 +190,7 @@ private:
     }
     else if (ticks <= 50)
     {
-      m_robotDrive.TankDrive(0.2, -0.2, true);
+      m_robotDrive.TankDrive(0.5, 0.5, true);
     }
   }
 };
