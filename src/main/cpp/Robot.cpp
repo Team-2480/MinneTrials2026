@@ -71,7 +71,7 @@ public:
       motorTicks++;
       // add code to make the motor actually go up
       m_elevator.Set(0.25);
-      if (motorTicks == 85)
+      if (motorTicks == 89)
       {
         wpi::print("motor stop\n");
         motorUp = false;
@@ -93,7 +93,7 @@ public:
     {
       motorTicks++;
       m_elevator.Set(-0.25);
-      if (motorTicks == 75)
+      if (motorTicks == 79)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
@@ -117,6 +117,7 @@ public:
       // wpi::print("{}\n", m_driverController.GetRightTriggerAxis());
     }
 
+    // anti centerfugal mechanism
     if ((m_leftLeader.Get() > 0.1 && m_rightLeader.Get() > 0.1) || (m_leftLeader.Get() < -0.1 && m_rightLeader.Get() < -0.1))
     {
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
