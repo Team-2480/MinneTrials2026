@@ -41,8 +41,6 @@ class Robot : public frc::TimedRobot
   bool motorDown = false;
   int motorlevel = 0;
 
-
-
 public:
   // We need to invert one side of the drivetrain so that positive voltages
   // result in both sides moving forward. Depending on how your robot's
@@ -116,7 +114,13 @@ public:
     if (m_driverController.GetLeftTriggerAxis() == 0)
     {
       m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis() / -2);
-      wpi::print("{}\n", m_driverController.GetRightTriggerAxis());
+      // wpi::print("{}\n", m_driverController.GetRightTriggerAxis());
+    }
+
+    if ((m_leftLeader.Get() > 0.1 && m_rightLeader.Get() > 0.1) || (m_leftLeader.Get() < -0.1 && m_rightLeader.Get() < -0.1))
+    {
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.25);
+      // printf("Right: %f, Left: %f\n", m_rightLeader.Get(), m_leftLeader.Get());
     }
 
     double rotation = m_driverJoystick.GetY();
@@ -130,7 +134,6 @@ public:
 
     m_robotDrive.ArcadeDrive(forward / 1.5, rotation / 2);
   }
-
 
 private:
   /**
