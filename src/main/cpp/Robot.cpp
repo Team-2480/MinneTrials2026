@@ -81,6 +81,12 @@ public:
         // add code to make motor stop
         m_elevator.Set(0);
       }
+    if (m_driverController.GetLeftBumperButtonPressed()){
+      m_elevator.Set(-0.25);
+    }
+    if (m_driverController.GetRightBumperButtonPressed()){
+      m_elevator.Set(0.25);
+    }
     }
     if (m_driverController.GetAButton())
     {
@@ -111,11 +117,11 @@ public:
 
     if (m_driverController.GetRightTriggerAxis() == 0)
     {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis() / 2);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis() / 2); //outtake
     }
     if (m_driverController.GetLeftTriggerAxis() == 0)
     {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis() / -2);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis() / -2); // intake
       wpi::print("{}\n", m_driverController.GetRightTriggerAxis());
     }
 
