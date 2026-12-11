@@ -235,7 +235,7 @@ private:
     else if (ticks <= 701)
     {
       m_elevator.Set(0.25);
-      motorlevel = 0;
+      motorlevel = 1;
     }
     else if (ticks <= 750)
     {
