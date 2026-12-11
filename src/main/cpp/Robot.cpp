@@ -71,7 +71,7 @@ public:
       motorTicks++;
       // add code to make the motor actually go up
       m_elevator.Set(0.25);
-      if (motorTicks == 85)
+      if (motorTicks == 89)
       {
         wpi::print("motor stop\n");
         motorUp = false;
@@ -93,7 +93,7 @@ public:
     {
       motorTicks++;
       m_elevator.Set(-0.25);
-      if (motorTicks == 75)
+      if (motorTicks == 79)
       {
         wpi::print("motor stop\n");
         motorTicks = 0;
@@ -182,11 +182,64 @@ private:
     ticks++;
     if (ticks <= 50)
     {
+      m_robotDrive.TankDrive(0.3, 0.3, true);
+    }
+    else if (ticks <= 74)
+    {
       m_robotDrive.TankDrive(0.5, -0.5, true);
     }
-    else
+    else if (ticks <= 124)
     {
-      m_robotDrive.TankDrive(0, 0, true);
+      m_robotDrive.TankDrive(-0.3, -0.3, true);
+    }
+    else if (ticks <= 152)
+    {
+      m_robotDrive.TankDrive(0.5, -0.5, true);
+    }
+    else if (ticks <= 202)
+    {
+      m_robotDrive.TankDrive(-0.3, -0.3, true);
+    }
+    else if (ticks <= 244)
+    {
+      m_robotDrive.TankDrive(0.5, -0.5, true);
+    }
+    else if (ticks <= 294)
+    {
+      m_robotDrive.TankDrive(0.3, 0.3, true);
+    }
+    else if (ticks <= 357)
+    {
+      m_robotDrive.TankDrive(0.5, -0.5, true);
+    }
+    else if (ticks <= 407)
+    {
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
+    }
+    else if (ticks <= 470)
+    {
+      m_robotDrive.TankDrive(-0.5, 0.5, true);
+    }
+    else if (ticks <= 520)
+    {
+      m_robotDrive.TankDrive(0.3, 0.3, true);
+    }
+    else if (ticks <= 562)
+    {
+      m_robotDrive.TankDrive(0.5, -0.5, true);
+    }
+    else if (ticks <= 612)
+    {
+      m_robotDrive.TankDrive(-0.3, -0.3, true);
+    }
+    else if (ticks <= 701)
+    {
+      m_elevator.Set(0.25);
+      motorlevel = 0;
+    }
+    else if (ticks <= 750)
+    {
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
     }
   }
 };
