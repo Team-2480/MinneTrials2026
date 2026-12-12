@@ -109,11 +109,11 @@ public:
 
     if (m_driverController.GetRightTriggerAxis() == 0)
     {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis() / 2);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetLeftTriggerAxis() / 2); //outgive
     }
     if (m_driverController.GetLeftTriggerAxis() == 0)
     {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis() / -2);
+      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, m_driverController.GetRightTriggerAxis() / -2); //intake
       wpi::print("{}\n", m_driverController.GetRightTriggerAxis());
     }
 
@@ -179,67 +179,135 @@ private:
   }
   void AutonomousPeriodic() override
   {
-    ticks++;
-    if (ticks <= 50)
+    if (true) //LEFT SIDE
     {
-      m_robotDrive.TankDrive(0.3, 0.3, true);
+      ticks++;
+      if (ticks <= 50)
+      {
+        m_robotDrive.TankDrive(0.3, 0.3, true); //turn clockwise
+      }
+      else if (ticks <= 74)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 124)
+      {
+        m_robotDrive.TankDrive(-0.3, -0.3, true); //turn counterclockwise
+      }
+      else if (ticks <= 152)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 202)
+      {
+        m_robotDrive.TankDrive(-0.3, -0.3, true); //turn counterclockwise
+      }
+      else if (ticks <= 244)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 294)
+      {
+        m_robotDrive.TankDrive(0.3, 0.3, true); //turn clockwise
+      }
+      else if (ticks <= 357)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 407)
+      {
+        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4); //in
+      }
+      else if (ticks <= 470)
+      {
+        m_robotDrive.TankDrive(-0.5, 0.5, true); //backward
+      }
+      else if (ticks <= 520)
+      {
+        m_robotDrive.TankDrive(0.3, 0.3, true); //turn clockwise
+      }
+      else if (ticks <= 562)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 612)
+      {
+        m_robotDrive.TankDrive(-0.3, -0.3, true); //turn counterclockwise
+      }
+      else if (ticks <= 701)
+      {
+        m_elevator.Set(0.25); //elevator go up
+        motorlevel = 1;
+      }
+      else if (ticks <= 750)
+      {
+        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4); //out
+      }
     }
-    else if (ticks <= 74)
+    else //RIGHT SIDE
     {
-      m_robotDrive.TankDrive(0.5, -0.5, true);
-    }
-    else if (ticks <= 124)
-    {
-      m_robotDrive.TankDrive(-0.3, -0.3, true);
-    }
-    else if (ticks <= 152)
-    {
-      m_robotDrive.TankDrive(0.5, -0.5, true);
-    }
-    else if (ticks <= 202)
-    {
-      m_robotDrive.TankDrive(-0.3, -0.3, true);
-    }
-    else if (ticks <= 244)
-    {
-      m_robotDrive.TankDrive(0.5, -0.5, true);
-    }
-    else if (ticks <= 294)
-    {
-      m_robotDrive.TankDrive(0.3, 0.3, true);
-    }
-    else if (ticks <= 357)
-    {
-      m_robotDrive.TankDrive(0.5, -0.5, true);
-    }
-    else if (ticks <= 407)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4);
-    }
-    else if (ticks <= 470)
-    {
-      m_robotDrive.TankDrive(-0.5, 0.5, true);
-    }
-    else if (ticks <= 520)
-    {
-      m_robotDrive.TankDrive(0.3, 0.3, true);
-    }
-    else if (ticks <= 562)
-    {
-      m_robotDrive.TankDrive(0.5, -0.5, true);
-    }
-    else if (ticks <= 612)
-    {
-      m_robotDrive.TankDrive(-0.3, -0.3, true);
-    }
-    else if (ticks <= 701)
-    {
-      m_elevator.Set(0.25);
-      motorlevel = 1;
-    }
-    else if (ticks <= 750)
-    {
-      m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4);
+      ticks++;
+      if (ticks <= 50)
+      {
+        m_robotDrive.TankDrive(-0.3, -0.3, true); //turn counterclockwise
+      }
+      else if (ticks <= 74)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 124)
+      {
+        m_robotDrive.TankDrive(0.3, 0.3, true); //turn clockwise
+      }
+      else if (ticks <= 152)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 202)
+      {
+        m_robotDrive.TankDrive(0.3, 0.3, true); //turn clockwise
+      }
+      else if (ticks <= 244)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 294)
+      {
+        m_robotDrive.TankDrive(-0.3, -0.3, true); //turn counterclockwise
+      }
+      else if (ticks <= 357)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 407)
+      {
+        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, -0.4); //in
+      }
+      else if (ticks <= 470)
+      {
+        m_robotDrive.TankDrive(-0.5, 0.5, true); //backward
+      }
+      else if (ticks <= 520)
+      {
+        m_robotDrive.TankDrive(-0.3, -0.3, true); //turn counterclockwise
+      }
+      else if (ticks <= 562)
+      {
+        m_robotDrive.TankDrive(0.5, -0.5, true); //forward
+      }
+      else if (ticks <= 612)
+      {
+        m_robotDrive.TankDrive(0.3, 0.3, true); //turn clockwise
+      }
+      else if (ticks <= 701)
+      {
+        m_elevator.Set(0.25); //elevator go up
+        motorlevel = 1;
+      }
+      else if (ticks <= 750)
+      {
+        m_intake.Set(ctre::phoenix::motorcontrol::ControlMode::PercentOutput, 0.4); //out
+      }
     }
   }
 };
